@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Background</title>
+    <!-- Link to the existing stylesheet with the exact filename -->
+    <link rel="stylesheet" href="main (1).css">
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo" class="site-logo">
+
+        <!-- Hamburger button for small screens -->
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav id="primary-menu" class="top-menu" aria-label="Main navigation">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content">
+        <h1>Teknikum GATE</h1>
+
+        <section class="bubbles" aria-label="Quick links">
+            <span class="bubble bubble--one">Prices</span>
+            <span class="bubble bubble--two">Rules</span>
+            <span class="bubble bubble--three">Events</span>
+        </section>
+
+        <!-- Editable panels for each bubble (initially hidden) -->
+        <div class="bubble-panels">
+            <div id="panel-one" class="bubble-panel" contenteditable="true" aria-hidden="true" aria-label="Prices content"></div>
+            <div id="panel-two" class="bubble-panel" contenteditable="true" aria-hidden="true" aria-label="Rules content"></div>
+            <div id="panel-three" class="bubble-panel" contenteditable="true" aria-hidden="true" aria-label="Events content"></div>
+        </div>
+    </div>
+</body>
+    <script src="main.js"></script>
+</html>

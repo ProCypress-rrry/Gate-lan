@@ -1,0 +1,250 @@
+body {
+            
+            background-color: black;
+            color: white;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+header {
+    background-color: aqua;
+    background-image:  linear-gradient(to bottom, transparent, #000000);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.top-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 16px;
+}
+
+.top-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}   
+
+.top-menu a:hover,
+.top-menu a:focus {
+    text-decoration: underline;
+}
+
+/* Logo sizing */
+.site-logo {
+    height: 200px;
+    max-height: 20vh;
+    width: auto;
+    margin-left: 10px;
+}
+
+/* Hamburger button */
+.menu-toggle {
+    display: none; /* hidden on wide screens */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: 12px;
+}
+.menu-toggle .bar {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: white;
+    margin: 4px 0;
+}
+
+/* Responsive: collapse menu under 700px */
+@media (max-width: 700px) {
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .top-menu {
+        position: absolute;
+        right: 20px;
+        top: 70px;
+        background: rgba(0,0,0,0.85);
+        border-radius: 6px;
+        padding: 8px 12px;
+        display: none; /* hidden until toggled */
+    }
+
+    .top-menu.open {
+        display: block;
+    }
+
+    .top-menu ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    header {
+        position: relative;
+        padding-bottom: 8px;
+    }
+
+    .site-logo {
+        height: 100px;
+        max-height: 12vh;
+    }
+}
+
+/* Very small screens: stack header elements */
+@media (max-width: 420px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .top-menu {
+        right: 10px;
+        top: 56px;
+    }
+}
+
+/* Bubbles section under H1 */
+.bubbles {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 20px;
+    justify-content: center; /* center bubbles under the H1 */
+}
+
+/* Centered content area */
+.content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.bubble {
+    position: relative;
+    display: inline-block;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-weight: 600;
+    cursor: default; /* not a link */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    transition: background 150ms ease, transform 120ms ease;
+}
+
+.bubble::after {
+    /* small tail for the speech bubble */
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 18px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid rgba(255,255,255,0.06);
+}
+
+.bubble:hover,
+.bubble:focus {
+    background: rgba(255,255,255,0.12);
+}
+
+@media (max-width: 480px) {
+    .bubbles {
+        margin: 12px 12px;
+        gap: 8px;
+    }
+    .bubble {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+        border-radius: 14px;
+    }
+    .bubble::after {
+        left: 12px;
+        border-top-color: rgba(255,255,255,0.06);
+    }
+}
+
+/* Wide-screen layout: place three bubbles at 25%, 50%, 75% */
+@media (min-width: 900px) {
+    .content .bubbles {
+        position: relative;
+        height: 56px; /* reserve space for absolute-positioned bubbles */
+        display: block; /* disable flex flow positioning */
+    }
+    .bubble {
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+        margin: 0; /* remove any flex gap margins */
+    }
+    .bubble--one { left: 25%; }
+    .bubble--two { left: 50%; }
+    .bubble--three { left: 75%; }
+
+    /* Preserve horizontal centering and add vertical lift on hover */
+    .bubble:hover,
+    .bubble:focus {
+        transform: translateX(-50%) translateY(-2px);
+    }
+}
+
+/* Panels that show editable content under bubbles */
+.bubble-panels {
+    margin: 12px 20px 40px;
+}
+.bubble-panel {
+    display: none;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 12px;
+    border-radius: 8px;
+    color: #fff;
+    min-height: 60px;
+    box-sizing: border-box;
+}
+.bubble-panel.open {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .bubble-panel { padding: 10px; }
+}
+
+/* On wide screens, anchor panels under each bubble */
+@media (min-width: 900px) {
+    .bubble-panels { position: relative; }
+    .bubble-panel {
+        position: absolute;
+        top: 70px; /* below the bubbles */
+        width: 260px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none; /* still hidden until open */
+        box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .bubble-panel.open { display: block; }
+    .bubble-panel#panel-one { left: 25%; }
+    .bubble-panel#panel-two { left: 50%; }
+    .bubble-panel#panel-three { left: 75%; }
+}
+
+/* For narrower screens keep only a vertical lift on hover */
+@media (max-width: 899px) {
+    .bubble:hover,
+    .bubble:focus {
+        transform: translateY(-2px);
+    }
+}
+ 
